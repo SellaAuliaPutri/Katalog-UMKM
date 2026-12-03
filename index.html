@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BANACHA | Pink Aesthetic Store</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">BANACHA<span>♥</span></div>
+
+    <nav class="nav-menu">
+        <a href="#" class="nav-link active" data-page="home">Home</a>
+        <a href="#" class="nav-link" data-page="catalog">Katalog</a>
+        <a href="#" class="nav-link" data-page="about">Tentang</a>
+        <a href="#" class="nav-link" data-page="contact">Kontak</a>
+    </nav>
+
+    <div class="header-actions">
+        <button onclick="showPage('favorite')" title="Favorit">♡</button>
+        <button onclick="showPage('cart')" title="Keranjang">🛍 <span id="cart-count">0</span></button>
+    </div>
+</header>
+
+<main>
+
+    <!-- HOME -->
+    <section id="home" class="page active">
+
+        <div class="hero">
+            <div class="hero-content">
+                <span class="tagline">♡ MADE WITH LOVE</span>
+
+                <h1>Sweet Moments,<br>
+                    <span>Beautiful Memories.</span>
+                </h1>
+
+                <p>
+                    Temukan berbagai pilihan produk spesial
+                    yang dibuat dengan penuh cinta untuk
+                    menemani setiap momen istimewamu.
+                </p>
+
+                <button class="primary-btn" onclick="showPage('catalog')">
+                    Explore Collection →
+                </button>
+                <button class="secondary-btn" onclick="orderShopeeFood()">
+                    Pesan via ShopeeFood
+                </button>
+
+                <div class="hero-info">
+                    <div><strong>100%</strong><small>Homemade</small></div>
+                    <div><strong>Fresh</strong><small>Quality Product</small></div>
+                    <div><strong>♡</strong><small>Made with Love</small></div>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <img src="images/Cake Shop.jpg" alt="Pink cake">
+                <div class="floating-card">
+                    <span>♡</span>
+                    <div>
+                        <strong>Special for You</strong>
+                        <small>Sweetness in every bite</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-heading">
+                <div>
+                    <span class="sub-title">EXPLORE OUR STORE</span>
+                    <h2>Shop by Category</h2>
+                </div>
+            </div>
+
+            <div class="category-list">
+                <div class="category-card" onclick="filterCategory('Cake')">
+                    <span>🎂</span>
+                    <h3>Cake</h3>
+                </div>
+                <div class="category-card" onclick="filterCategory('Dessert')">
+                    <span>🍰</span>
+                    <h3>Dessert</h3>
+                </div>
+                <div class="category-card" onclick="filterCategory('Cookies')">
+                    <span>🍪</span>
+                    <h3>Cookies</h3>
+                </div>
+                <div class="category-card" onclick="filterCategory('Hampers')">
+                    <span>🎁</span>
+                    <h3>Hampers</h3>
+                </div>
+                <div class="category-card" onclick="filterCategory('Roti & Pastry')">
+                    <span>🥐</span>
+                    <h3>Roti & Pastry</h3>
+                </div>
+                <div class="category-card" onclick="filterCategory('Minuman')">
+                    <span>🥤</span>
+                    <h3>Minuman</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-heading">
+                <div>
+                    <span class="sub-title">OUR FAVORITES</span>
+                    <h2>Best Seller Products</h2>
+                </div>
+                <button class="text-btn" onclick="showPage('catalog')">View All →</button>
+            </div>
+
+            <div class="product-grid" id="home-products"></div>
+        </div>
+    </section>
+
+    <!-- CATALOG -->
+    <section id="catalog" class="page">
+        <div class="page-banner">
+            <span class="sub-title">OUR COLLECTION</span>
+            <h1>Find Your Sweetness ♡</h1>
+            <p>Discover something special in every product.</p>
+        </div>
+
+        <div class="section">
+            <div class="catalog-toolbar">
+                <input type="text" id="search" placeholder="Cari produk favoritmu...">
+
+                <select id="category-filter">
+                    <option value="all">Semua Kategori</option>
+                    <option value="Cake">Cake</option>
+                    <option value="Dessert">Dessert</option>
+                    <option value="Cookies">Cookies</option>
+                    <option value="Hampers">Hampers</option>
+                    <option value="Roti & Pastry">Roti & Pastry</option>
+                    <option value="Minuman">Minuman</option>
+                </select>
+            </div>
+
+            <div class="product-grid" id="catalog-products"></div>
+        </div>
+    </section>
+
+    <!-- DETAIL -->
+    <section id="detail" class="page">
+        <div class="section">
+            <button class="back-btn" onclick="showPage('catalog')">← Kembali ke katalog</button>
+            <div id="detail-content"></div>
+        </div>
+    </section>
+
+    <!-- FAVORITE -->
+    <section id="favorite" class="page">
+        <div class="page-banner">
+            <span class="sub-title">YOUR COLLECTION</span>
+            <h1>My Favorite ♡</h1>
+            <p>Produk yang kamu sukai ada di sini.</p>
+        </div>
+        <div class="section">
+            <div class="product-grid" id="favorite-products"></div>
+        </div>
+    </section>
+
+    <!-- CART -->
+    <section id="cart" class="page">
+        <div class="page-banner">
+            <span class="sub-title">YOUR SHOPPING BAG</span>
+            <h1>My Shopping Cart 🛍</h1>
+            <p>Produk pilihanmu siap dipesan.</p>
+        </div>
+        <div class="section">
+            <div id="cart-content"></div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="page">
+        <div class="page-banner">
+            <span class="sub-title">OUR STORY</span>
+            <h1>A Little Story About Us</h1>
+            <p>Every little thing is made with love.</p>
+        </div>
+
+        <div class="about-content">
+            <img src="images/Cake.jpg" alt="About Us">
+            <div>
+                <span class="sub-title">WELCOME TO BANACHA</span>
+                <h2>Creating Sweetness, Sharing Happiness.</h2>
+                <p>
+                    BANACHA merupakan brand UMKM yang menghadirkan
+                    berbagai produk pilihan dengan kualitas terbaik.
+                    Kami percaya bahwa setiap produk memiliki cerita
+                    dan setiap momen layak dirayakan dengan sesuatu
+                    yang istimewa.
+                </p>
+                <p>
+                    Dengan sentuhan kreativitas dan penuh perhatian,
+                    kami berusaha memberikan pengalaman terbaik
+                    untuk setiap pelanggan.
+                </p>
+                <button class="primary-btn" onclick="showPage('catalog')">
+                    Discover Products →
+                </button>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-heading">
+                <div>
+                    <span class="sub-title">WHY CHOOSE US</span>
+                    <h2>Our Values</h2>
+                </div>
+            </div>
+
+            <div class="value-grid">
+                <div class="value-card">♡<h3>Made with Love</h3><p>Dibuat dengan penuh perhatian.</p></div>
+                <div class="value-card">✿<h3>Quality First</h3><p>Mengutamakan kualitas produk.</p></div>
+                <div class="value-card">🎀<h3>Special Packaging</h3><p>Kemasan cantik dan menarik.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="page">
+        <div class="page-banner">
+            <span class="sub-title">LET'S CONNECT</span>
+            <h1>We'd Love to Hear From You ♡</h1>
+            <p>Hubungi kami untuk pertanyaan atau pemesanan.</p>
+        </div>
+
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2>Get in Touch</h2>
+                <p>Jangan ragu untuk menghubungi kami.</p>
+                <div class="contact-item">📱 WhatsApp: 0812-3456-7890</div>
+                <div class="contact-item">📸 Instagram: @banacha.store</div>
+                <div class="contact-item">📍 Medan, Indonesia</div>
+                <div class="contact-item">🕒 Senin - Sabtu, 09.00 - 18.00</div>
+                <button class="primary-btn" onclick="orderWhatsApp('Halo BANACHA, saya ingin bertanya tentang produk.')">
+                    Chat WhatsApp →
+                </button>
+            </div>
+
+            <form class="contact-form" id="contact-form">
+                <h2>Send Us a Message</h2>
+                <input type="text" id="contact-name" placeholder="Nama kamu" required>
+                <input type="email" id="contact-email" placeholder="Email kamu" required>
+                <textarea id="contact-message" placeholder="Tulis pesan kamu..." required></textarea>
+                <button class="primary-btn" type="submit">Send Message ♡</button>
+            </form>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="logo">BANACHA<span>♥</span></div>
+    <p>Sweet Things, Made with Love.</p>
+    <small>© 2026 BANACHA. Sella Aulia Putri.</small>
+</footer>
+
+<nav class="mobile-nav">
+    <button onclick="showPage('home')">⌂<small>Home</small></button>
+    <button onclick="showPage('catalog')">▦<small>Katalog</small></button>
+    <button onclick="showPage('favorite')">♡<small>Favorit</small></button>
+    <button onclick="showPage('cart')">🛍<small>Keranjang</small></button>
+    <button onclick="showPage('contact')">☏<small>Kontak</small></button>
+</nav>
+
+<script src="script.js"></script>
+</body>
+</html>
